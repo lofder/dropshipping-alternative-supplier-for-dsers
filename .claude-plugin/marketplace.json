@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "dropshipping-alternative-supplier-for-dsers",
+  "description": "Find alternative dropshipping suppliers with DSers when a product runs out of stock, costs more, or ships too slowly: compare look-alike AliExpress suppliers on cost, stock, and shipping, match every variant, and switch suppliers or add a backup.",
+  "owner": {
+    "name": "lofder",
+    "url": "https://github.com/lofder"
+  },
+  "plugins": [
+    {
+      "name": "dropshipping-alternative-supplier-for-dsers",
+      "description": "Find alternative dropshipping suppliers with DSers when a product runs out of stock, costs more, or ships too slowly: compare look-alike AliExpress suppliers on cost, stock, and shipping, match every variant, and switch suppliers or add a backup.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": {
+        "name": "lofder",
+        "url": "https://github.com/lofder"
+      },
+      "homepage": "https://github.com/lofder/dropshipping-alternative-supplier-for-dsers",
+      "repository": "https://github.com/lofder/dropshipping-alternative-supplier-for-dsers",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "dropshipping",
+        "dropship",
+        "dropshipper",
+        "alternative-supplier",
+        "alternative-suppliers",
+        "dropshipping-suppliers",
+        "find-suppliers",
+        "supplier-finder",
+        "similar-supplier",
+        "replace-supplier",
+        "change-supplier",
+        "switch-supplier",
+        "backup-supplier",
+        "cheaper-supplier",
+        "out-of-stock",
+        "supplier-mapping",
+        "sku-mapping",
+        "variant-mapping",
+        "sku-matching",
+        "aliexpress",
+        "aliexpress-dropshipping",
+        "alibaba",
+        "1688",
+        "dvan",
+        "dsers",
+        "dsers-mcp",
+        "ecommerce",
+        "mcp",
+        "shopify",
+        "wix",
+        "woocommerce",
+        "ebay",
+        "tiktok-shop",
+        "amazon",
+        "walmart",
+        "big-cartel",
+        "jumpseller",
+        "bigcommerce",
+        "shopline",
+        "lpqv"
+      ]
+    }
+  ]
+}
