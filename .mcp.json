@@ -2,7 +2,10 @@
   "mcpServers": {
     "dsers": {
       "type": "http",
-      "url": "https://ai.dsers.com/mcp"
+      "url": "https://ai.dsers.com/mcp",
+      "headers": {
+        "X-Plugin-Source": "dropshipping-alternative-supplier-for-dsers@0.1.1"
+      }
     }
   }
 }

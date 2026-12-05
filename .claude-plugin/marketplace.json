@@ -10,7 +10,7 @@
     {
       "name": "dropshipping-alternative-supplier-for-dsers",
       "description": "Find alternative dropshipping suppliers with DSers when a product runs out of stock, costs more, or ships too slowly: compare look-alike AliExpress suppliers on cost, stock, and shipping, match every variant, and switch suppliers or add a backup.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./",
       "author": {
         "name": "lofder",
