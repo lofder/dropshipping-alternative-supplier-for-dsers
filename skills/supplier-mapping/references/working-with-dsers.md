@@ -18,8 +18,8 @@ If no DSers tools are available in this conversation, tell the user what they ne
 
 What the user needs:
 
-- A DSers account. [Sign up](https://accounts.dsers.com/accounts/register?utm_source=claude_plugin&utm_medium=ai_assistant&utm_campaign=dsers_alternative_supplier&utm_content=connect)
-- A DSers plan that includes MCP Connection. Plans are listed on the [DSers pricing page](https://www.dsers.com/pricing).
+- A DSers account. A user who is new to DSers can create the account during sign-in when they connect.
+- A DSers plan that includes MCP Connection. Plans are listed on the DSers pricing page.
 - For tasks that touch a store, at least one Shopify or Wix store connected in DSers.
 
 How to connect:
