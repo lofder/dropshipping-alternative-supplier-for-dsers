@@ -36,18 +36,9 @@ The DSers connection also gives Claude the DSers tools for the rest of a dropshi
 
 **Claude (web, desktop, and Cowork)**: once the plugin is listed in the Claude directory, open Customize → Plugins, search for Dropshipping Alternative Suppliers for DSers, and add it. Then connect DSers from the plugin's Connectors tab and sign in to DSers. On Team and Enterprise plans, an owner may need to add the plugin for the organization first.
 
-**Claude Code**
+**Claude Code**: run `/plugin install dropshipping-alternative-supplier-for-dsers --marketplace lofder/dropshipping-alternative-supplier-for-dsers`.
 
-```text
-/plugin install dropshipping-alternative-supplier-for-dsers --marketplace lofder/dropshipping-alternative-supplier-for-dsers
-```
-
-On Claude Code versions before 2.1.275, add the marketplace first:
-
-```text
-/plugin marketplace add lofder/dropshipping-alternative-supplier-for-dsers
-/plugin install dropshipping-alternative-supplier-for-dsers@dropshipping-alternative-supplier-for-dsers
-```
+On Claude Code versions before 2.1.275, run `/plugin marketplace add lofder/dropshipping-alternative-supplier-for-dsers` first, then `/plugin install dropshipping-alternative-supplier-for-dsers@dropshipping-alternative-supplier-for-dsers`.
 
 Then run `/mcp`, select the DSers server, and sign in to DSers in the browser window that opens.
 
