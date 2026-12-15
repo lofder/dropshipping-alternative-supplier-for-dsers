@@ -19,7 +19,7 @@ If no DSers tools are available in this conversation, tell the user what they ne
 What the user needs:
 
 - A DSers account. A user who is new to DSers can create the account during sign-in when they connect.
-- A DSers plan that includes MCP Connection. Plans are listed on the DSers pricing page.
+- A DSers plan that includes MCP Connection. DSers checks the plan when a tool is called, and if the plan does not cover the call, the error says so and gives an upgrade link. Do not ask the user to choose or change a plan before that happens.
 - For tasks that touch a store, at least one Shopify or Wix store connected in DSers.
 
 How to connect:

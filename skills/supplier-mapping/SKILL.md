@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires the DSers connector and a DSers plan that includes MCP Connection."
 metadata:
   author: DSers
-  version: "0.1.4"
+  version: "0.1.5"
 ---
 
 # Supplier mapping
@@ -62,8 +62,8 @@ Mapping a product
 
 1. Read the product with `DSers:get_managed_store_product` and its mapping with `DSers:get_store_product_mapping`.
 2. Get the supplier product: one the user names (a link or ID), or candidates from `DSers:search_ai_mapping_candidates` (look-alikes by image) or `DSers:search_supplier_products` (keyword or image link). For a replacement, check each candidate is the same product, then compare how many store variants it covers, cost, shipping cost and time to the store's main countries, stock, and rating against the current supplier.
-3. Read the supplier's variants with `DSers:get_supplier_product` and match each store variant to exactly one supplier variant by its options (color, size, and so on), checked against images, following [references/matching-variants.md](references/matching-variants.md). Names alone are not enough. List every store variant that has no match, and every one that is unclear with the supplier variants that could fit, and ask the user.
-4. Preview a table: store variant → current supplier variant → new supplier variant with its variant ID, and each new cost. Say what the change affects: future orders, and existing unplaced orders that allow mapping updates. If prices depend on supplier cost, say they may change with the pricing rule.
+3. Read the supplier's variants with `DSers:get_supplier_product` and match each store variant to exactly one supplier variant by its options (color, size, and so on), checked against images, following [references/matching-variants.md](references/matching-variants.md). Names alone are not enough.
+4. Preview a table of every store variant: current supplier variant → new supplier variant with its variant ID, and each new cost. Mark a variant "to confirm" when the match is unclear, listing each supplier variant that could fit, and "no match" when nothing fits; ask about these below the table, in the same reply. If the supplier ships from more than one place, fill in the Ships From value you picked and say why; the user can change it. Do not hold the table back until the user has answered. Say what the change affects: future orders, and existing unplaced orders that allow mapping updates. If prices depend on supplier cost, say they may change with the pricing rule.
 5. Save with `DSers:apply_product_mapping`, using the variant IDs from the preview, then read the mapping again and report what was saved, what was not, and why.
 
 Choose the mapping type with [references/mapping-types.md](references/mapping-types.md): Basic for one supplier with an optional backup, Advanced for suppliers by country or bundle quantities.
