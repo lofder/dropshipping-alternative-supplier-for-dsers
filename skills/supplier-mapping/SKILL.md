@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires the DSers connector and a DSers plan that includes MCP Connection."
 metadata:
   author: DSers
-  version: "0.1.5"
+  version: "0.1.6"
 ---
 
 # Supplier mapping
@@ -51,14 +51,12 @@ Every product the store sells needs a working link to a supplier variant, or its
 
 ### Map a product, or change its supplier
 
-```
 Mapping a product
 - [ ] 1. Read the product and its current mapping
 - [ ] 2. Choose the supplier product
 - [ ] 3. Match every variant
 - [ ] 4. Preview old and new, get agreement
 - [ ] 5. Save, then read the mapping back
-```
 
 1. Read the product with `DSers:get_managed_store_product` and its mapping with `DSers:get_store_product_mapping`.
 2. Get the supplier product: one the user names (a link or ID), or candidates from `DSers:search_ai_mapping_candidates` (look-alikes by image) or `DSers:search_supplier_products` (keyword or image link). For a replacement, check each candidate is the same product, then compare how many store variants it covers, cost, shipping cost and time to the store's main countries, stock, and rating against the current supplier.
