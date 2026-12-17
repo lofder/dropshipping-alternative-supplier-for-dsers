@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires the DSers connector and a DSers plan that includes MCP Connection."
 metadata:
   author: DSers
-  version: "0.1.7"
+  version: "0.1.8"
 ---
 
 # Supplier mapping
@@ -18,7 +18,7 @@ Every product the store sells needs a working link to a supplier variant, or its
 - Each tool's description gives its inputs, limits, and confirmation rules. Follow it; this skill adds the order of steps and what to show the user.
 - Report only what DSers tools returned in this conversation. Label anything you estimate or calculate. Never invent an ID, price, stock level, status, or result.
 - Before any change in DSers or in a store, show exactly what will change and wait for the user to agree in the chat. An app permission prompt is not that agreement.
-- Reading changes nothing and needs no agreement. Finish the reads a task needs before you ask the user anything, then ask everything at once.
+- Reading changes nothing, so make the reads a task needs without asking. Then ask for every decision the user has to make in one reply, with the options you found and the one you recommend. If a preview has open points, show it with those points marked instead of waiting for answers.
 - Send each change once. If the outcome is unclear, read the current state again instead of resending.
 - The user works in Claude, not in DSers. Never say you opened a page or clicked anything; give a link when the user has to finish a step in DSers.
 
@@ -51,17 +51,10 @@ Every product the store sells needs a working link to a supplier variant, or its
 
 ### Map a product, or change its supplier
 
-Mapping a product
-- [ ] 1. Read the product and its current mapping
-- [ ] 2. Choose the supplier product
-- [ ] 3. Match every variant
-- [ ] 4. Preview old and new, get agreement
-- [ ] 5. Save, then read the mapping back
-
 1. Read the product with `DSers:get_managed_store_product` and its mapping with `DSers:get_store_product_mapping`.
 2. Get the supplier product: one the user names (a link or ID), or candidates from `DSers:search_ai_mapping_candidates` (look-alikes by image) or `DSers:search_supplier_products` (keyword or image link). For a replacement, check each candidate is the same product, then compare how many store variants it covers, cost, shipping cost and time to the store's main countries, stock, and rating against the current supplier.
 3. Read the supplier's variants with `DSers:get_supplier_product` and match each store variant to exactly one supplier variant by its options (color, size, and so on), checked against images, following [references/matching-variants.md](references/matching-variants.md). Names alone are not enough.
-4. Preview a table of every store variant: current supplier variant → new supplier variant with its variant ID, and each new cost. Mark a variant "to confirm" when the match is unclear, listing each supplier variant that could fit, and "no match" when nothing fits; ask about these below the table, in the same reply. If the supplier ships from more than one place, fill in the Ships From value you picked and say why; the user can change it. Do not hold the table back until the user has answered. Say what the change affects: future orders, and existing unplaced orders that allow mapping updates. If prices depend on supplier cost, say they may change with the pricing rule.
+4. Preview a table of every store variant: current supplier variant → new supplier variant with its variant ID and cost, and the Ships From value you picked when the supplier ships from more than one place. Mark a variant "to confirm" when the match is unclear, with each supplier variant that could fit, and "no match" when nothing fits. Show the table in the same reply as your questions about those rows, so the user decides with every variant in view. Say what the change affects: future orders, and existing unplaced orders that allow mapping updates. If prices depend on supplier cost, say they may change with the pricing rule.
 5. Save with `DSers:apply_product_mapping`, using the variant IDs from the preview, then read the mapping again and report what was saved, what was not, and why.
 
 Choose the mapping type with [references/mapping-types.md](references/mapping-types.md): Basic for one supplier with an optional backup, Advanced for suppliers by country or bundle quantities.

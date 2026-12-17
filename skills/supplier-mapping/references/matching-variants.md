@@ -17,33 +17,33 @@ A wrong link makes the supplier ship the wrong item, and nobody notices until a 
 
 ## Same value
 
-- Differences only in case, spaces, hyphens, or joined words: SkyBlue, Sky Blue, SKY BLUE, and sky-blue; Navyblue and navy blue.
-- A word or code that every value of the option carries on one side: "For iPhone 15" and "iPhone 15"; "A25010904Coffee" and "Coffee"; "RGB 400x900x4" and "400x900x4mm".
+- Differences only in case, spaces, hyphens, or joined words: LightGreen, Light Green, LIGHT GREEN, and light-green; Rosegold and rose gold.
+- A word or code that every value of the option carries on one side: "For Galaxy S24" and "Galaxy S24"; "A25010904Coffee" and "Coffee"; "RGB 400x900x4" and "400x900x4mm".
 - The same measurement in another unit: 45 cm and 450 mm; 2 kg and 2000 g.
-- Size spellings: 2XL and XXL, 3XL and XXXL.
+- Size spellings: 3XL and XXXL, 4XL and XXXXL.
 - A single size inside a supplier range: 37 and 38 both map to 37-38. Several store variants may link to the same supplier variant.
 - Common color names: Grey and Gray; Coffee and Brown; Creamy White, Milky White, and Cream White.
 
 ## Different value
 
-- Any difference in a number, size, model, or model word: iPhone 14 is not iPhone 14 Pro, and 14 Pro is not 14 Pro Max; L is not XL; 18W is not 24W.
+- Any difference in a number, size, model, or model word: Galaxy S24 is not Galaxy S24+, and S24+ is not S24 Ultra; L is not XL; 18W is not 24W.
 - A different quantity: a store variant of 4 pcs does not map to a supplier variant of 1 pc. Advanced mapping can link it with quantity 4 ([mapping-types.md](mapping-types.md)); say so instead of linking it in Basic.
-- A different shade when the supplier sells more than one: if the supplier has Navy Blue and Blue, the store's Dark Navy Blue is Navy Blue, not Blue.
+- A different shade when the supplier sells more than one: if the supplier has Forest Green and Green, the store's Dark Forest Green is Forest Green, not Green.
 
 ## Not clear
 
 A pair is not clear when:
 
-- two supplier values fit equally well: store Red with supplier Wine Red and Rubber Red; Coffee with Light Coffee and Dark Coffee;
+- two supplier values fit equally well: store Pink with supplier Rose Pink and Baby Pink; Coffee with Light Coffee and Dark Coffee;
 - the values are codes or bare numbers (Color: 1, 2, 3; "060-BlackDragon");
 - the only reason for the pair is that everything else is taken (store SQ and CI, supplier Square and Rotundity: SQ is Square, so CI is probably Rotundity).
 
-Compare the variant images on both sides when DSers returned them. If the images do not settle it, list the store variant as "to confirm" with every supplier variant that could fit, each with its variant ID, and what tells them apart (store Red: supplier Wine Red or Rubber Red). Let the user choose; do not pick one for them. Do not save a pair the user has not confirmed.
+Compare the variant images on both sides when DSers returned them. If the images do not settle it, list the store variant as "to confirm" with every supplier variant that could fit, each with its variant ID, and what tells them apart (store Pink: supplier Rose Pink or Baby Pink). Let the user choose; do not pick one for them. Do not save a pair the user has not confirmed.
 
 ## Checks before the preview
 
 - Every store variant appears once: matched, to confirm, or no match.
-- Every supplier variant in the preview comes from the variant list `DSers:get_supplier_product` returned, with its variant ID. An option can list a value (14 Pro) that no variant has in the combination the store needs; then that store variant has no match. Never build a variant name or ID from option values.
+- Every supplier variant in the preview comes from the variant list `DSers:get_supplier_product` returned, with its variant ID. An option can list a value (XL) that no variant has in the combination the store needs (Pink / XL); then that store variant has no match. Never build a variant name or ID from option values.
 - Compare each new cost with the current cost of the same store variant. A cost several times higher or lower usually means a different quantity, size, or pack; recheck the pair.
 - A matched supplier variant with no stock cannot fill orders. Say so, and offer another candidate or a backup supplier for that variant.
 - Store variants with no match keep their current link when the mapping is saved; say which ones.
