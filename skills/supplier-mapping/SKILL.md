@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires the DSers connector and a DSers plan that includes MCP Connection."
 metadata:
   author: DSers
-  version: "0.1.8"
+  version: "0.1.9"
 ---
 
 # Supplier mapping
@@ -20,6 +20,8 @@ Every product the store sells needs a working link to a supplier variant, or its
 - Before any change in DSers or in a store, show exactly what will change and wait for the user to agree in the chat. An app permission prompt is not that agreement.
 - Reading changes nothing, so make the reads a task needs without asking. Then ask for every decision the user has to make in one reply, with the options you found and the one you recommend. If a preview has open points, show it with those points marked instead of waiting for answers.
 - Send each change once. If the outcome is unclear, read the current state again instead of resending.
+- DSers counts every call against the account's plan: some accounts get only a small total, paid plans get a daily number for each tool, and nothing tells you how many are left. Make a call only when the reply needs its result, and read the whole result before calling again: a list also returns its counts for every status, which often answers what the next call would ask. An empty result is an answer. When a list comes back with nothing, do not ask again per status, per store, or with other filters to make sure; say what DSers shows and for which stores, and what the user can do next.
+- A plan limit (`PLAN_RESTRICTION`) or a daily limit (`RATE_LIMITED`) does not change within a conversation, so the same call will fail again. Finish the reply with what the earlier calls returned, say which part is missing, and pass on DSers's message and its link once. When the message says the account's calls are used up or the plan has no MCP access, no DSers tool will answer until the plan changes, so make no more DSers calls.
 - The user works in Claude, not in DSers. Never say you opened a page or clicked anything; give a link when the user has to finish a step in DSers.
 
 ## Tools
